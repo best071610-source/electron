@@ -1,0 +1,57 @@
+{
+  "name": "tet-a-tet-electron",
+  "productName": "Тет-а-тет",
+  "version": "1.0.0",
+  "description": "Приложение для видеособеседований один на один на WebRTC",
+  "author": {
+    "name": "Иманеулова Бегайым",
+    "url": "https://github.com/best071610-source"
+  },
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/best071610-source/electron",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/best071610-source/electron.git"
+  },
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "dist:dir": "electron-builder --dir --win"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.github.best071610source.tetatet",
+    "productName": "Тет-а-тет",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.cjs",
+      "index.html",
+      "app.js",
+      "styles.css",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "Tet-a-tet-Setup-${version}.${ext}"
+    }
+  },
+  "allowScripts": {
+    "electron": true,
+    "electron-winstaller": true
+  }
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f3ef" />
+    <meta name="description" content="Пространство для спокойных видеособеседований один на один." />
+    <title>Тет-а-тет — видеособеседования</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Тет-а-тет — на главную">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+          <span>тет-а-тет<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-right">
+          <div class="secure-pill"><span class="secure-dot"></span><span id="connection-label">Приватная комната</span></div>
+          <button class="icon-button help-button" id="help-button" aria-label="Как это работает" title="Как это работает">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.8 1.7c-1 .8-1.6 1.2-1.6 2.3M12 16.5h.01"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="lobby" id="lobby">
+          <div class="lobby-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> МЕСТО ДЛЯ ВАЖНОГО РАЗГОВОРА</div>
+            <h1>Хорошие разговоры<br />начинаются <span>с контакта.</span></h1>
+            <p class="lobby-intro">Спокойное пространство для собеседования один на один. Без лишних вкладок — только вы и собеседник.</p>
+
+            <div class="feature-list">
+              <div class="feature-row">
+                <span class="feature-icon feature-icon-lime"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3z"/></svg></span>
+                <div><strong>Личное пространство</strong><small>Соединение напрямую между вами</small></div>
+              </div>
+              <div class="feature-row">
+                <span class="feature-icon feature-icon-lilac"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span>
+                <div><strong>Ничего лишнего</strong><small>Открыл ссылку — и уже на месте</small></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lobby-visual">
+            <div class="visual-note"><span class="note-kicker">КОМНАТА № 01</span><span class="note-clock" id="lobby-clock">10:42</span><span class="note-status"><span></span> готова к встрече</span></div>
+            <div class="portrait-stage">
+              <div class="portrait-backdrop"></div>
+              <div class="sun-disc"></div>
+              <div class="plant plant-one"><i></i><i></i><i></i><b></b></div>
+              <div class="plant plant-two"><i></i><i></i><i></i><b></b></div>
+              <div class="portrait-person"><div class="hair"></div><div class="head"><div class="face"></div></div><div class="neck"></div><div class="body"></div><div class="shirt"></div></div>
+              <div class="portrait-label"><span class="portrait-avatar">А</span><span><b>Спокойный настрой</b><small>Подготовьтесь к разговору</small></span><span class="sound-bars"><i></i><i></i><i></i><i></i><i></i></span></div>
+            </div>
+            <div class="visual-caption"><span>01 / 02</span><span>ТИШИНА ПЕРЕД ВСТРЕЧЕЙ</span><span class="caption-arrows">↗</span></div>
+          </div>
+
+          <form class="join-card" id="join-form">
+            <div class="join-card-top"><span class="card-index">ПЕРЕД ВХОДОМ</span><span class="card-step">01 <i>/</i> 01</span></div>
+            <label class="field-label" for="display-name">Как к вам обращаться?</label>
+            <div class="input-wrap"><span class="input-avatar" id="name-initial">И</span><input id="display-name" name="name" type="text" maxlength="32" placeholder="Например, Ирина" autocomplete="name" required /></div>
+            <button class="join-button" id="join-button" type="submit"><span>Войти в комнату</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <p class="join-hint"><span class="hint-lock">◈</span> Для связи откройте страницу в двух окнах браузера</p>
+            <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="call-view hidden" id="call-view" aria-label="Видеозвонок">
+          <div class="call-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> ВАШ РАЗГОВОР</div><h2>Хорошего диалога.</h2></div>
+            <div class="call-meta"><span class="live-indicator"><i></i> <span id="call-status">Подключаем собеседника</span></span><span class="call-timer" id="call-timer">00:00</span></div>
+          </div>
+          <div class="video-stage" id="video-stage">
+            <div class="remote-tile waiting-tile" id="waiting-tile">
+              <div class="waiting-orbit orbit-one"></div><div class="waiting-orbit orbit-two"></div>
+              <div class="waiting-avatar" id="remote-avatar">?</div>
+              <div class="waiting-copy"><span class="waiting-eyebrow">КОМНАТА ОТКРЫТА</span><h3 id="waiting-title">Ждём собеседника</h3><p id="waiting-subtitle">Когда собеседник подключится, вы увидите его здесь.</p></div>
+              <div class="waiting-footer"><span class="waiting-spinner"></span><span>Сигнал идёт через сервер связи</span></div>
+            </div>
+            <div class="remote-tile remote-video-tile hidden" id="remote-tile"><video id="remote-video" autoplay playsinline></video><div class="video-name-tag"><span class="name-presence"></span><span id="remote-name">Собеседник</span></div><div class="remote-muted hidden" id="remote-muted">Камера выключена</div></div>
+            <div class="local-tile" id="local-tile"><video id="local-video" autoplay muted playsinline></video><div class="local-placeholder" id="local-placeholder"><span id="local-placeholder-initial">И</span><small>Камера выключена</small></div><div class="video-name-tag local-name-tag"><span id="local-name">Вы</span><span class="you-tag">ЭТО ВЫ</span></div><div class="mic-state" id="local-mic-state" aria-label="Микрофон включён"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg></div></div>
+            <div class="stage-corner stage-corner-left"><span class="corner-cross">✳</span> ПРЯМОЕ СОЕДИНЕНИЕ</div>
+            <div class="stage-corner stage-corner-right" id="network-quality"><span class="network-bars"><i></i><i></i><i></i></span> ВЫСОКОЕ КАЧЕСТВО</div>
+          </div>
+          <div class="call-controls-wrap">
+            <div class="participant-count"><span class="participant-dot"></span><span id="participant-label">Вы здесь одни</span></div>
+            <div class="call-controls">
+              <button class="control-button" id="mic-button" type="button" aria-label="Выключить микрофон" title="Выключить микрофон"><span class="control-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3m-4 0h8"/></svg></span><span id="mic-label">Микрофон</span></button>
+              <button class="control-button" id="camera-button" type="button" aria-label="Выключить камеру" title="Выключить камеру"><span class="control-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="m16 10 5-3v10l-5-3z"/></svg></span><span id="camera-label">Камера</span></button>
+              <span class="controls-divider"></span>
+              <button class="control-button screen-button" id="screen-button" type="button" aria-label="Поделиться экраном" title="Поделиться экраном"><span class="control-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span id="screen-label">Экран</span></button>
+              <button class="leave-button" id="leave-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 10V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v5M5 10h14l-1 10H6L5 10Z"/><path d="m9 14 6 4m0-4-6 4"/></svg><span>Завершить</span></button>
+            </div>
+            <div class="audio-note"><span>⌁</span> Разговор защищён WebRTC</div>
+          </div>
+          <div class="call-footer"><span>тет-а-тет<span class="brand-period">.</span></span><span id="room-clock">ЛИЧНАЯ ВСТРЕЧА · 00:00</span><span>Уважайте время друг друга <i>✳</i></span></div>
+        </section>
+      </main>
+      <footer class="site-footer" id="site-footer"><span>Создано для встреч, в которых есть смысл.</span><span>WEBRTC <i>·</i> 1 НА 1</span></footer>
+    </div>
+
+    <dialog class="help-dialog" id="help-dialog">
+      <div class="dialog-top"><span class="card-index">КАК ЭТО РАБОТАЕТ</span><button class="icon-button dialog-close" id="dialog-close" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <h3>Встреча — в два шага.</h3>
+      <p>Введите имя и войдите в комнату. Чтобы поговорить с собой, откройте эту страницу в другом окне браузера и присоединитесь там тоже.</p>
+      <div class="help-steps"><div><span>01</span><p>Разрешите доступ к камере и микрофону.</p></div><div><span>02</span><p>Дождитесь второго участника — соединение установится автоматически.</p></div></div>
+      <button class="join-button dialog-ok" id="dialog-ok" type="button"><span>Всё понятно</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
